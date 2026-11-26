@@ -22,8 +22,14 @@ function main(): void {
       `excuse is ${CHAMPION.length} characters, outside the 1-200 limit`,
     );
   }
+  // The gate requires one line of text: refuse any excuse that smuggles a
+  // second line in, so a future edit can never silently break the entry.
+  if (/\r|\n/.test(CHAMPION)) {
+    throw new Error("excuse must be a single line");
+  }
+  const line = CHAMPION.trim();
   mkdirSync(dirname(outputPath), { recursive: true });
-  writeFileSync(outputPath, CHAMPION + "\n", "utf8");
+  writeFileSync(outputPath, line + "\n", "utf8");
 }
 
 main();
